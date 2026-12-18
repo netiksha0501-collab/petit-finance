@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pétit Finance | Expense Tracker</title>
+
+    <link rel="stylesheet" href="expence.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <aside class="sidebar">
+
+            <h2>PÉTIT.</h2>
+
+            <nav>
+                <a href="#">Overview</a>
+                <a href="#">Transactions</a>
+                <a href="#">Income</a>
+                <a href="#">Expenses</a>
+            </nav>
+
+            <p class="sidebar-footer">PERSONAL FINANCE</p>
+
+        </aside>
+
+        <main class="main-content">
+
+            <h1>Good afternoon.</h1>
+            <p>Here is your financial overview.</p>
+
+
+            <section class="summary-cards">
+
+                <div class="card balance-card">
+                    <p>TOTAL BALANCE</p>
+                    <h2 id="totalBalance">₹0</h2>
+                    <span>Available funds</span>
+                </div>
+
+                <div class="card income-card">
+                    <p>TOTAL INCOME</p>
+                    <h2 id="totalIncome">₹0</h2>
+                    <span>Money received</span>
+                </div>
+
+                <div class="card expense-card">
+                    <p>TOTAL EXPENSES</p>
+                    <h2 id="totalExpenses">₹0</h2>
+                    <span>Money spent</span>
+                </div>
+
+            </section>
+
+
+            <section class="transactions">
+
+                <div class="section-heading">
+                    <h2>Recent Transactions</h2>
+                    <p>Your latest financial activity</p>
+                </div>
+
+                <div class="transaction-list" id="transactionList">
+                    <p>No transactions yet. Add your first one!</p>
+                </div>
+
+            </section>
+
+
+            <section class="transactions" id="categorySection">
+
+                <div class="section-heading">
+                    <h2>Spending by Category</h2>
+                    <p>Understand where your money goes.</p>
+                </div>
+
+                <div id="categorySummary">
+                    No expenses recorded yet.
+                </div>
+
+            </section>
+
+
+            <section class="transactions">
+
+                <div class="section-heading">
+                    <h2>Financial Insights</h2>
+                    <p>Understand where your money goes.</p>
+                </div>
+
+                <canvas id="expenseChart"></canvas>
+
+            </section>
+
+
+            <section class="transactions" id="spendingCalendar">
+
+                <div class="section-heading">
+                    <h2>Spending Calendar</h2>
+                    <p>A daily view of your spending habits.</p>
+                </div>
+
+                <div class="calendar-header">
+
+                    <button type="button" id="prevMonth">‹</button>
+
+                    <h3 id="calendarMonth"></h3>
+
+                    <button type="button" id="nextMonth">›</button>
+
+                </div>
+
+                <div class="calendar-grid" id="calendarGrid"></div>
+
+                <div id="calendarDetails">
+                    Select a date to view your transactions.
+                </div>
+
+            </section>
+
+
+            <section class="transactions">
+
+                <div class="section-heading">
+                    <h2>Monthly Analytics</h2>
+                    <p>Your financial overview, month by month.</p>
+                </div>
+
+                <label for="monthSelector">Select Month</label>
+
+                <input type="month" id="monthSelector">
+
+                <div class="summary-cards">
+
+                    <div class="card">
+                        <h3>Monthly Income</h3>
+                        <p id="monthlyIncome">₹0</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Monthly Expenses</h3>
+                        <p id="monthlyExpenses">₹0</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Monthly Savings</h3>
+                        <p id="monthlySavings">₹0</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <section class="transactions">
+
+                <div class="section-heading">
+                    <h2>Monthly Budget Planner</h2>
+                    <p>Set limits and stay in control of your spending.</p>
+                </div>
+
+                <label for="budgetCategory">Choose Category</label>
+
+                <select id="budgetCategory">
+                    <option value="Food">Food</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Education">Education</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="budgetAmount">Monthly Amount (₹)</label>
+
+                <input
+                    type="number"
+                    id="budgetAmount"
+                    placeholder="Enter your budget"
+                    min="1"
+                    required
+                >
+
+                <button type="button" id="saveBudget">
+                    SAVE BUDGET
+                </button>
+
+                <div id="budgetSummary">
+                    Your budgets will appear here.
+                </div>
+
+            </section>
+
+
+            <section class="transactions">
+
+                <div class="section-heading">
+                    <h2>Savings Goals</h2>
+                    <p>Little steps towards bigger dreams.</p>
+                </div>
+
+                <form id="savingsForm">
+
+                    <label for="goalName">Goal Name</label>
+
+                    <input
+                        type="text"
+                        id="goalName"
+                        placeholder="e.g. New Laptop"
+                        required
+                    >
+
+                    <label for="goalTarget">Target Amount (₹)</label>
+
+                    <input
+                        type="number"
+                        id="goalTarget"
+                        placeholder="Enter target amount"
+                        min="1"
+                        required
+                    >
+
+                    <label for="goalSaved">Amount Already Saved (₹)</label>
+
+                    <input
+                        type="number"
+                        id="goalSaved"
+                        placeholder="Enter amount saved"
+                        min="0"
+                        required
+                    >
+
+                    <button type="submit">
+                        CREATE SAVINGS GOAL
+                    </button>
+
+                </form>
+
+                <div id="savingsGoalList"></div>
+
+            </section>
+
+
+            <section class="add-transaction">
+
+                <h2>Add New Transaction</h2>
+
+                <p>Keep track of where your money goes.</p>
+
+                <form id="transactionForm">
+
+                    <label for="transactionName">Transaction Name</label>
+
+                    <input
+                        type="text"
+                        id="transactionName"
+                        placeholder="Transaction name"
+                        required
+                    >
+
+                    <label for="transactionAmount">Amount</label>
+
+                    <input
+                        type="number"
+                        id="transactionAmount"
+                        placeholder="Amount in ₹"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+
+                    <label for="transactionDate">Date</label>
+
+                    <input
+                        type="date"
+                        id="transactionDate"
+                        required
+                    >
+
+                    <label for="transactionType">Transaction Type</label>
+
+                    <select id="transactionType">
+
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+
+                    </select>
+
+                    <label for="transactionCategory">Category</label>
+
+                    <select id="transactionCategory">
+
+                        <option value="Food">Food</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Education">Education</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+
+                    <button type="submit">
+                        ADD TRANSACTION
+                    </button>
+
+                </form>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="expence.js"></script>
+
+</body>
+
+</html>
